@@ -57,7 +57,7 @@ export default function Gallery() {
                 key={bild.src}
                 type="button"
                 onClick={() => setOffen(index)}
-                className="group mb-4 block w-full break-inside-avoid sm:mb-5"
+                className="druckbar group mb-4 block w-full break-inside-avoid sm:mb-5"
               >
                 <span className={`relative block w-full overflow-hidden rounded-xl bg-creme ${verhaeltnis}`}>
                   <Image

@@ -141,6 +141,23 @@
   }
 
   /* ── Schrift ──────────────────────────────────────────────────────────── */
+  /*
+   *  Laufweite ist größenabhängig – ein Wert für alle Größen ist immer
+   *  irgendwo falsch.
+   *
+   *  Buchstaben wachsen in der Breite mit, die Lücken zwischen ihnen
+   *  aber auch, und das Auge liest große Schrift deshalb als zu locker
+   *  gesetzt. Große Schrift braucht negative Laufweite, kleine eine
+   *  positive – `.label` auf elf Pixel steht bei +0,18em.
+   *
+   *  Die Werte sind an den Haltepunkten gestuft, weil die Größen an `vw`
+   *  hängen: `.h-riesig` ist auf dem Telefon rund 3 rem groß und auf dem
+   *  Schreibtisch bis 9 rem. Eine einzige em-Angabe wäre an einem der
+   *  beiden Enden daneben.
+   *
+   *  Die Zeilenhöhe läuft umgekehrt mit: 0,92 oben, 1,65 im Fließtext.
+   *  Große Schrift braucht weniger Luft zwischen den Zeilen, nicht mehr.
+   */
   .h-riesig {
     font-family: var(--font-serif);
     font-weight: 400;
@@ -148,6 +165,7 @@
        Fenster nicht sprengt. */
     font-size: min(clamp(3rem, 11vw, 9rem), 15vh);
     line-height: 0.92;
+    letter-spacing: -0.02em;
   }
 
   .h-gross {
@@ -155,6 +173,7 @@
     font-weight: 400;
     font-size: clamp(2.4rem, 6.5vw, 5rem);
     line-height: 0.98;
+    letter-spacing: -0.016em;
   }
 
   .h-abschnitt {
@@ -162,6 +181,7 @@
     font-weight: 400;
     font-size: clamp(2rem, 4.5vw, 3rem);
     line-height: 1.05;
+    letter-spacing: -0.012em;
   }
 
   .h-klein {
@@ -169,6 +189,17 @@
     font-weight: 400;
     font-size: clamp(1.4rem, 2.4vw, 1.75rem);
     line-height: 1.15;
+    letter-spacing: -0.005em;
+  }
+
+  @media (min-width: 640px) {
+    .h-riesig { letter-spacing: -0.028em; }
+    .h-gross { letter-spacing: -0.02em; }
+  }
+
+  @media (min-width: 1024px) {
+    .h-riesig { letter-spacing: -0.034em; }
+    .h-gross { letter-spacing: -0.024em; }
   }
 
   .label {
@@ -235,6 +266,42 @@
    */
   .knopf:active {
     transform: scale(0.97);
+  }
+
+  /*
+   *  Druck auf großen Flächen – Kacheln, Karten, Reihen.
+   *
+   *  Weniger Maßstab als beim Knopf, und das ist keine Zurückhaltung:
+   *  Dieselben drei Prozent lesen sich auf einer 400 Pixel breiten
+   *  Kachel als deutlich größere Bewegung als auf einem Knopf von 120.
+   *  Gleiche Wirkung braucht hier die kleinere Zahl.
+   *
+   *  `:active` und kein Klick-Ereignis: Es greift beim Drücken, nicht
+   *  beim Loslassen. Rückmeldung, die auf das Loslassen wartet, fühlt
+   *  sich tot an – und das ist der eine Fehler, von dem sich nichts
+   *  erholt.
+   */
+  .druckbar {
+    transition: transform var(--dauer-druck) var(--ease-out);
+  }
+
+  .druckbar:active {
+    transform: scale(0.985);
+  }
+
+  /*
+   *  Druck auf einer vollbreiten Reihe – Fragen, Listeneinträge.
+   *
+   *  Hier kein Maßstab: Eine Zeile über die ganze Breite, die schrumpft,
+   *  liest sich wie ein Layout, das verrutscht, nicht wie ein Druck. Eine
+   *  Tönung sagt dasselbe und bewegt nichts.
+   */
+  .druckbar-reihe {
+    transition: background-color var(--dauer-druck) var(--ease-out);
+  }
+
+  .druckbar-reihe:active {
+    background-color: rgb(30 26 24 / 0.045);
   }
 
   .knopf-voll {
@@ -406,7 +473,24 @@
   .glas {
     background-color: rgb(247 242 238 / 0.72);
     backdrop-filter: blur(14px) saturate(140%);
-    border-bottom: 1px solid rgb(30 26 24 / 0.08);
+  }
+
+  /*
+   *  Scrollkante statt Trennlinie.
+   *
+   *  Eine harte Linie unter der Kopfzeile behauptet eine Grenze, die es
+   *  nicht gibt – der Inhalt läuft darunter weiter. Ein kurzer Verlauf
+   *  sagt das Richtige: Hier liegt eine Fläche darüber. Er sitzt nur
+   *  dort, wo die schwebende Leiste den Inhalt wirklich überdeckt.
+   */
+  .glas::after {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    top: 100%;
+    height: 20px;
+    pointer-events: none;
+    background: linear-gradient(to bottom, rgb(247 242 238 / 0.72), rgb(247 242 238 / 0));
   }
 
   /*
@@ -419,6 +503,73 @@
     background-color: rgb(20 17 16 / 0.42);
     backdrop-filter: blur(14px);
     border: 1px solid rgb(247 242 238 / 0.22);
+  }
+
+  /* ── Zwei weitere Wünsche des Systems ───────────────────────────────────
+   *
+   *  „Bewegung reduzieren" war bisher das einzige Signal, auf das diese
+   *  Seite hört. Es gibt zwei weitere, und sie sind unabhängig davon –
+   *  wer Durchsichtigkeit abbestellt, hat nicht zwangsläufig etwas gegen
+   *  Bewegung.
+   *
+   *  Diese Regeln stehen absichtlich hier unten in `@layer components`
+   *  und nicht bei `prefers-reduced-motion` in `@layer base`. Ebenen
+   *  schlagen Spezifität: Aus `base` heraus käme keine dieser Regeln
+   *  gegen die Klassen darüber an, so genau sie auch geschrieben wäre.
+   */
+
+  /*
+   *  Durchsichtigkeit reduzieren. Die Glasflächen werden dicht, nicht
+   *  unsichtbar – jede hat einen Grund, da zu sein, und der bleibt. Nur
+   *  der Weichzeichner fällt weg, weil er genau das macht, was hier
+   *  abbestellt wurde.
+   */
+  @media (prefers-reduced-transparency: reduce) {
+    .glas {
+      background-color: var(--color-creme);
+      backdrop-filter: none;
+      border-bottom: 1px solid rgb(30 26 24 / 0.12);
+    }
+    .glas::after { display: none; }
+    .glas-dunkel {
+      background-color: rgb(20 17 16 / 0.9);
+      backdrop-filter: none;
+    }
+    .label-auf-bild {
+      background-color: rgb(20 17 16 / 0.82);
+      backdrop-filter: none;
+    }
+    .knopf-hell {
+      background-color: rgb(20 17 16 / 0.78);
+      backdrop-filter: none;
+    }
+  }
+
+  /*
+   *  Mehr Kontrast. Flächen fast deckend, Ränder sichtbar statt
+   *  angedeutet. Die Ränder sind hier das Wichtigere: Wer diese
+   *  Einstellung wählt, verliert an schwachen Kanten die Form des
+   *  Elements, nicht seine Farbe.
+   */
+  @media (prefers-contrast: more) {
+    .glas {
+      background-color: var(--color-creme);
+      backdrop-filter: none;
+      border-bottom: 1px solid var(--color-ink);
+    }
+    .glas::after { display: none; }
+    .glas-dunkel {
+      background-color: rgb(20 17 16 / 0.95);
+      backdrop-filter: none;
+      border-color: var(--color-creme);
+    }
+    .label-auf-bild { background-color: rgb(20 17 16 / 0.9); }
+    .knopf-hell {
+      background-color: rgb(20 17 16 / 0.88);
+      border-color: var(--color-creme);
+    }
+    .knopf-umriss { border-color: var(--color-ink); }
+    .feld { border-color: var(--color-ink); }
   }
 }
 
@@ -453,10 +604,22 @@
     transform: none;
   }
 
+  /*
+   *  Bei reduzierter Bewegung wird gar nicht erst versteckt.
+   *
+   *  Vorher blieb `opacity: 0` stehen und der Übergang wurde nur auf
+   *  0,01 ms verkürzt – das Aufblenden lief also weiterhin, nur
+   *  unsichtbar schnell. Zwei Dinge sprechen dagegen: Ein Auftritt, der
+   *  niemandem etwas zeigt, ist kein Auftritt. Und er hängt an
+   *  JavaScript, das hier gar nichts zu tun hätte. Wer Bewegung
+   *  abbestellt hat, bekommt die Seite jetzt ohne jede Abhängigkeit
+   *  davon – der Text steht da, fertig.
+   */
   @media (prefers-reduced-motion: reduce) {
-    /* Der Weg fällt weg, das Aufblenden bleibt – es hilft beim Verstehen. */
     .enthuellen {
+      opacity: 1;
       transform: none;
+      transition: none;
     }
   }
 

@@ -43,7 +43,31 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="de" className={`${serif.variable} ${sans.variable}`}>
+    <html lang="de" className={`keine-skripte ${serif.variable} ${sans.variable}`}>
+      <head>
+        {/*
+          Ohne JavaScript bleibt nichts unsichtbar liegen.
+
+          Die Abschnitte dieser Seite starten im CSS auf `opacity: 0` und
+          werden beim Hereinscrollen aufgedeckt. Ohne diese drei Zeilen
+          hieße das: Wer JavaScript abgeschaltet hat, bekommt eine Seite,
+          die nach dem Hero leer aussieht – obwohl der Server allen Text
+          mitgeliefert hat.
+
+          Das Gegenstück dazu stand längst im CSS (`.keine-skripte
+          .enthuellen`), aber niemand hat die Klasse je gesetzt. Der
+          Notausgang war da, nur nicht angeschlossen.
+
+          Inline und hier oben, damit es vor dem ersten Bild läuft: Ein
+          Skript am Seitenende würde die Klasse erst nach dem Zeichnen
+          entfernen, und dann blitzt der Inhalt einmal auf.
+        */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: "document.documentElement.classList.remove('keine-skripte')",
+          }}
+        />
+      </head>
       <body>
         <a href="#inhalt" className="sprung-link">
           Zum Inhalt springen

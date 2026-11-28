@@ -41,7 +41,7 @@ export default function Faq() {
                   onClick={() => setOffen(ist ? null : index)}
                   aria-expanded={ist}
                   aria-controls={`antwort-${index}`}
-                  className="flex w-full items-center justify-between gap-6 py-6 text-left"
+                  className="druckbar-reihe flex w-full items-center justify-between gap-6 py-6 text-left"
                 >
                   <span className="text-lg">{eintrag.frage}</span>
                   <span

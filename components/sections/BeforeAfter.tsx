@@ -10,6 +10,14 @@ import { useCallback, useRef, useState } from 'react';
  * Jede Glättung würde sich wie Verzögerung anfühlen. Nur das Loslassen
  * und die Pfeiltasten bekommen einen kurzen Übergang, damit der Sprung
  * nicht hart ist.
+ *
+ * `draggable={false}` ist nicht Kosmetik, sondern die Voraussetzung
+ * dafür, dass das überhaupt funktioniert: Ohne das startet der Browser
+ * nach der ersten Bewegung sein eigenes Bild-Ziehen und schickt
+ * `pointercancel`. Der Zeigerfang ist damit weg und der Regler bleibt
+ * nach einem einzigen Schritt stehen. Auf dem Touchscreen fällt das
+ * nicht auf – dort gibt es kein Bild-Ziehen –, mit der Maus war der
+ * Regler dadurch praktisch unbenutzbar.
  */
 type Props = {
   vorher: string;
@@ -33,7 +41,8 @@ export default function BeforeAfter({ vorher, vorherAlt, nachher, nachherAlt }: 
   return (
     <div
       ref={ref}
-      className="relative aspect-[4/3] w-full touch-none select-none overflow-hidden rounded-xl bg-blush"
+      data-eigene-geste
+      className="relative h-full w-full touch-none select-none overflow-hidden rounded-xl bg-blush"
       onPointerDown={(e) => {
         // Zeiger einfangen: Das Ziehen läuft weiter, auch wenn der Finger
         // das Bild verlässt.
@@ -49,9 +58,23 @@ export default function BeforeAfter({ vorher, vorherAlt, nachher, nachherAlt }: 
         e.currentTarget.releasePointerCapture(e.pointerId);
         setZieht(false);
       }}
-      onPointerCancel={() => setZieht(false)}
+      onPointerCancel={(e) => {
+        // Abbruch heißt: Der Browser hat den Zeiger übernommen. Fang
+        // freigeben, sonst bleibt das Ziehen scheinbar aktiv.
+        if (e.currentTarget.hasPointerCapture(e.pointerId)) {
+          e.currentTarget.releasePointerCapture(e.pointerId);
+        }
+        setZieht(false);
+      }}
     >
-      <Image src={nachher} alt={nachherAlt} fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
+      <Image
+        src={nachher}
+        alt={nachherAlt}
+        fill
+        sizes="(min-width: 1024px) 50vw, 100vw"
+        draggable={false}
+        className="object-cover"
+      />
 
       <div
         className="absolute inset-0 overflow-hidden"
@@ -60,7 +83,14 @@ export default function BeforeAfter({ vorher, vorherAlt, nachher, nachherAlt }: 
           transition: zieht ? 'none' : 'clip-path var(--dauer-klein) var(--ease-out)',
         }}
       >
-        <Image src={vorher} alt={vorherAlt} fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
+        <Image
+          src={vorher}
+          alt={vorherAlt}
+          fill
+          sizes="(min-width: 1024px) 50vw, 100vw"
+          draggable={false}
+          className="object-cover"
+        />
         <span className="label absolute left-4 top-4 rounded-full bg-espresso/60 px-3 py-1 text-creme">
           Vorher
         </span>
