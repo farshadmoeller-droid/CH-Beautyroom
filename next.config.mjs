@@ -22,6 +22,8 @@
 const fuerArtefakt = process.env.ARTEFAKT === '1';
 
 /** @type {import('next').NextConfig} */
-export default {
+const konfiguration = {
   images: { unoptimized: fuerArtefakt },
 };
+
+export default konfiguration;
