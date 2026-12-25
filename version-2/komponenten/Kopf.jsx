@@ -41,7 +41,7 @@ export default function Kopf() {
     };
   }, [offen]);
 
-  const ziel = (href) => (pfad === '/' ? href : `/${href}`);
+  const ziel = (href) => (pfad === '/' || href.startsWith('/') ? href : `/${href}`);
 
   return (
     <header className="kopf" data-auf={grund}>
@@ -51,7 +51,7 @@ export default function Kopf() {
       </Link>
 
       <nav id="menue" aria-label="Hauptnavigation" className="kopf-nav" data-offen={offen || undefined}>
-        {navigation.map((n) => (
+        {[...navigation.slice(0, -1), { label: 'RINGANA', href: '/ringana' }, ...navigation.slice(-1)].map((n) => (
           <Link key={n.href} href={ziel(n.href)} onClick={() => setOffen(false)}>
             {n.label}
           </Link>

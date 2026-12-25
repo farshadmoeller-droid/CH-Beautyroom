@@ -53,6 +53,7 @@ export default function Schluss() {
         </p>
         <nav aria-label="Fußzeile">
           {navigation.map((n) => <Link key={n.href} href={`/${n.href}`}>{n.label}</Link>)}
+          <Link href="/ringana">RINGANA</Link>
           <Link href="/impressum">Impressum</Link>
           <Link href="/datenschutz">Datenschutz</Link>
         </nav>

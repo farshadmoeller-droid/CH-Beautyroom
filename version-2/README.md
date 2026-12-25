@@ -29,3 +29,10 @@ braucht dafür `RESEND_API_KEY` in `version-2/.env.local`.
 | `lib/takt.js` | ein Takt für alle bewegten Teile, rechnet nur Sichtbares |
 | `lib/zustand.js` | Farbe, Tag/Nacht, Pause |
 | `komponenten/Rundgang.jsx` | drehbarer Ring mit allen Arbeiten |
+
+## RINGANA
+
+Alles dazu steht in `inhalte/ringana.js`. **Carinas persönlicher Shop-Link
+gehört dort in das Feld `partnerShop`.** Solange es leer ist, öffnet
+„Bestellen" eine E-Mail an sie; danach führt jeder Knopf direkt zum
+Produkt in ihrem Shop, und der Hinweis auf die Provision erscheint.

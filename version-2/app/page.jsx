@@ -3,6 +3,7 @@ import Ablauf from '~/komponenten/Ablauf';
 import Fragen from '~/komponenten/Fragen';
 import Held from '~/komponenten/Held';
 import Leistungen from '~/komponenten/Leistungen';
+import Pflege from '~/komponenten/Pflege';
 import Rundgang from '~/komponenten/Rundgang';
 import Teppich from '~/komponenten/Teppich';
 import Termin from '~/komponenten/Termin';
@@ -19,6 +20,7 @@ export default function Startseite() {
       <Ablauf />
       <UeberMich />
       <Teppich />
+      <Pflege />
       <Termin />
       <Fragen />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema()) }} />

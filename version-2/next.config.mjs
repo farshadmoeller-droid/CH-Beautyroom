@@ -17,7 +17,7 @@ const konfiguration = {
   reactStrictMode: true,
   poweredByHeader: false,
   // Lokal in node_modules: Dort sieht der Linter von Version 1 nicht hin.
-  distDir: process.env.VERCEL || fuerArtefakt ? '.next' : 'node_modules/.next',
+  distDir: process.env.VERCEL ? '.next' : fuerArtefakt ? 'node_modules/.next-vorschau' : 'node_modules/.next',
   outputFileTracingRoot: wurzel,
   images: { formats: ['image/avif', 'image/webp'], unoptimized: fuerArtefakt },
   experimental: { externalDir: true },

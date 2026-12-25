@@ -130,7 +130,7 @@
   :root[data-zeit='nacht'] .kopf[data-auf='hell'] .logo-hell { opacity: 1; }
   .kopf[data-auf='knall'] .pille-knall { background: #fff; color: var(--color-ink); }
   .kopf-nav { display: flex; gap: 2px; padding: 4px; border-radius: 999px; background: rgb(255 250 245 / 0.72); backdrop-filter: blur(16px); box-shadow: 0 6px 24px rgb(40 18 8 / 0.12); }
-  .kopf-nav a { display: grid; place-items: center; min-height: 44px; padding: 0 1.05rem; border-radius: 999px; font-weight: 500; font-size: 0.98rem; }
+  .kopf-nav a { display: grid; place-items: center; min-height: 44px; padding: 0 0.95rem; border-radius: 999px; font-weight: 500; font-size: 0.98rem; }
   @media (hover: hover) and (pointer: fine) { .kopf-nav a:hover { background: #fff; } }
   .kopf-rechts { display: flex; gap: 8px; }
   .kopf-menue { display: none; }
@@ -298,6 +298,39 @@
   .insta { position: relative; z-index: 1; display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1.5rem; margin-top: 3rem; }
   .insta h2 { font-size: clamp(1.7rem, 3vw, 2.6rem); font-weight: 500; letter-spacing: -0.025em; line-height: 1.1; }
   .insta p { margin-top: 0.4rem; color: var(--color-leise); }
+
+  /* ── Pflege von RINGANA ── */
+  .pflege { padding-block: clamp(6rem, 10vw, 9rem); }
+  .pflege-seite { min-height: 100svh; padding-top: 128px; }
+  .pflege-text { margin-top: 1.4rem; max-width: 50ch; font-size: 1.15rem; }
+  .hinweis { margin-top: 1.2rem; max-width: 62ch; padding: 1rem 1.3rem; border-radius: 18px; background: #241a16; color: #fff8f2; }
+  .produkte { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr)); gap: 16px; margin-top: 2.2rem; }
+  @media (min-width: 1000px) { .pflege:not(.pflege-seite) .produkte { grid-template-columns: repeat(3, 1fr); } }
+  @media (max-width: 640px) {
+    .produkte { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .produkt { padding: 6px; border-width: 2px; border-radius: 22px; }
+    .produkt .produkt-text { padding: 0.9rem 0.85rem; border-radius: 15px; }
+    .produkt .produkt-text h2, .produkt .produkt-text h3 { font-size: 1.05rem; overflow-wrap: anywhere; hyphens: auto; }
+    .produkt .produkt-text p { font-size: 0.93rem; line-height: 1.3; }
+    .produkt .pille { width: 100%; padding-inline: 0.5rem; }
+  }
+  .pflege > .huelle > .pille { margin-top: 2rem; }
+  .produkt { display: flex; flex-direction: column; padding: 12px; border: 2.5px solid var(--schrift); border-radius: 28px; }
+  .produkt-bild { width: 100%; max-width: 260px; aspect-ratio: 1; margin-inline: auto; }
+  .produkt-text { display: flex; flex: 1; flex-direction: column; align-items: start; padding: 1.1rem 1.2rem 1.2rem; border-radius: 17px; background: #241a16; color: #fff8f2; }
+  .produkt-text h2, .produkt-text h3 { font-size: 1.25rem; font-weight: 600; line-height: 1.15; letter-spacing: -0.015em; }
+  .produkt-text p { margin: 0.3rem 0 1.1rem; color: rgb(255 248 242 / 0.8); }
+  .produkt-text .pille { margin-top: auto; }
+  .bestellweg { margin-top: 2rem; max-width: 68ch; }
+  .suche { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 2.2rem; }
+  .suche input { flex: 1 1 300px; min-height: 58px; padding: 0 1.5rem; border: 0; border-radius: 999px; background: #fff; color: var(--color-ink); font-size: 1.05rem; box-shadow: 0 8px 28px rgb(40 18 8 / 0.14); }
+  .suche input::placeholder { color: var(--color-leise); }
+  .suche-gruppen { max-width: 100%; overflow-x: auto; scrollbar-width: none; background: #241a16; }
+  .suche-gruppen .reiter { flex: none; }
+  .treffer { margin-top: 1.4rem; font-weight: 500; }
+  .treffer + .produkte { margin-top: 0.8rem; }
+  .leer-treffer { margin-top: 2rem; font-size: 1.3rem; }
+  .leer-treffer button { min-height: 44px; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
 
   /* ── Termin ── */
   .termin { padding-block: clamp(6rem, 10vw, 9rem); }
