@@ -16,7 +16,7 @@ export const ringana = {
    * TODO: Carinas persönlicher RINGANA-Shop, z. B. 'https://NAME.ringana.com'.
    *
    * Erst mit dieser Adresse zählt eine Bestellung für Carina. Solange das
-   * Feld leer ist, öffnet „Bestellen" stattdessen eine E-Mail an sie.
+   * Feld leer ist, geht „Bestellen" den Weg aus kontakt.js.
    */
   partnerShop: '',
   marke: 'RINGANA',

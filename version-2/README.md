@@ -34,5 +34,11 @@ braucht dafür `RESEND_API_KEY` in `version-2/.env.local`.
 
 Alles dazu steht in `inhalte/ringana.js`. **Carinas persönlicher Shop-Link
 gehört dort in das Feld `partnerShop`.** Solange es leer ist, öffnet
-„Bestellen" eine E-Mail an sie; danach führt jeder Knopf direkt zum
+„Bestellen" eine Instagram-Nachricht an sie; danach führt jeder Knopf direkt zum
 Produkt in ihrem Shop, und der Hinweis auf die Provision erscheint.
+
+## Kontaktwege
+
+`inhalte/kontakt.js`. Ohne E-Mail-Adresse werden Terminanfrage und
+Bestellung zu einem fertigen Text für Instagram. Sobald dort eine
+E-Mail steht, verschickt das Formular wieder selbst.

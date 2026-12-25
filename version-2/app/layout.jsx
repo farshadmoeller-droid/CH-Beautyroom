@@ -1,6 +1,7 @@
 import localFont from 'next/font/local';
 import { business, seo } from '@/content/site';
 import { studioSchema } from '@/lib/jsonld';
+import { kontakt } from '~/inhalte/kontakt';
 import Kopf from '~/komponenten/Kopf';
 import Schluss from '~/komponenten/Schluss';
 import './globals.css';
@@ -37,6 +38,9 @@ export const metadata = {
 
 export const viewport = { themeColor: '#E0AD98', width: 'device-width', initialScale: 1 };
 
+/** Suchmaschinen bekommen nur Kontaktdaten, die es wirklich gibt. */
+const studio = { ...studioSchema(), telephone: kontakt.telefon || undefined, email: kontakt.email || undefined };
+
 export default function Rahmen({ children }) {
   return (
     <html lang="de" className={outfit.variable} data-farbe="rose" data-zeit="tag" suppressHydrationWarning>
@@ -45,7 +49,7 @@ export default function Rahmen({ children }) {
         <Kopf />
         <main id="inhalt">{children}</main>
         <Schluss />
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(studioSchema()) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(studio) }} />
       </body>
     </html>
   );

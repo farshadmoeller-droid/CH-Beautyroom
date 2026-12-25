@@ -4,6 +4,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { useEffect, useRef } from 'react';
 import { business, galerie, navigation } from '@/content/site';
+import { kontakt } from '~/inhalte/kontakt';
 import { imTakt } from '~/lib/takt';
 
 /** Freie Plätze im Raum: Ort in Prozent, Tiefe in Pixeln, Drehung in Grad. */
@@ -48,8 +49,8 @@ export default function Schluss() {
         <p>Homestudio in {business.plz} {business.ort}, {business.gemeinde}. {business.kurzsatz}</p>
         <p className="schluss-pillen">
           <a className="pille pille-weiss" href={business.instagramUrl} target="_blank" rel="noopener noreferrer">{business.instagramHandle}</a>
-          <a className="pille pille-weiss" href={`mailto:${business.email}`}>{business.email}</a>
-          <a className="pille pille-weiss" href={`tel:${business.telefon.replace(/\s/g, '')}`}>{business.telefon}</a>
+          {kontakt.email && <a className="pille pille-weiss" href={`mailto:${kontakt.email}`}>{kontakt.email}</a>}
+          {kontakt.telefon && <a className="pille pille-weiss" href={`tel:${kontakt.telefon.replace(/\s/g, '')}`}>{kontakt.telefon}</a>}
         </p>
         <nav aria-label="Fußzeile">
           {navigation.map((n) => <Link key={n.href} href={`/${n.href}`}>{n.label}</Link>)}

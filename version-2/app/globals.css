@@ -321,6 +321,8 @@
   .produkt-text h2, .produkt-text h3 { font-size: 1.25rem; font-weight: 600; line-height: 1.15; letter-spacing: -0.015em; }
   .produkt-text p { margin: 0.3rem 0 1.1rem; color: rgb(255 248 242 / 0.8); }
   .produkt-text .pille { margin-top: auto; }
+  .produkt-text .kopiert { margin: 0.6rem 0 0; }
+  .produkt-text .kopiert:empty { display: none; }
   .bestellweg { margin-top: 2rem; max-width: 68ch; }
   .suche { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 2.2rem; }
   .suche input { flex: 1 1 300px; min-height: 58px; padding: 0 1.5rem; border: 0; border-radius: 999px; background: #fff; color: var(--color-ink); font-size: 1.05rem; box-shadow: 0 8px 28px rgb(40 18 8 / 0.14); }
@@ -348,6 +350,10 @@
   .feld { width: 100%; min-height: 3.1rem; padding: 0.75rem 1.1rem; border: 1.5px solid var(--color-akzent-rand); border-radius: 16px; background: #fff; font-size: 1rem; }
   .feld::placeholder { color: var(--color-leise); }
   .feld[aria-invalid='true'] { border-color: #9b2c19; }
+  .fertig h3 { font-size: 2rem; font-weight: 600; letter-spacing: -0.02em; outline: none; }
+  .fertig p { margin: 0.6rem 0 1rem; }
+  .fertig textarea { margin-bottom: 1rem; }
+  .fertig-zurueck { min-height: 48px; margin-left: 1rem; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
   .feld-label { display: block; margin-bottom: 0.4rem; font-size: 0.98rem; font-weight: 500; color: var(--color-ink); }
   .feld-fehler { margin-top: 0.3rem; min-height: 1.15rem; font-size: 0.9rem; color: #9b2c19; }
 
