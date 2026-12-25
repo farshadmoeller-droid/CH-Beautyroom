@@ -1,0 +1,8 @@
+node_modules
+.next
+.env*.local
+
+# Kopien aus Version 1 – holt scripts/bilder-holen.mjs vor jedem Build neu.
+/public/*
+!/public/carina-frei.webp
+!/public/studio-wand.webp
