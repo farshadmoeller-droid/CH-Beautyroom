@@ -11,8 +11,8 @@ import UeberMich from '~/komponenten/UeberMich';
 
 export const dynamic = 'force-static';
 
-export default function Startseite() {
-  return (
+export default async function Startseite() {
+  const start = (
     <>
       <Held />
       <Leistungen />
@@ -26,4 +26,11 @@ export default function Startseite() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema()) }} />
     </>
   );
+
+  // Die Vorschau hat nur eine Datei, also stecken dort alle Seiten in dieser.
+  if (process.env.VORSCHAU) {
+    const { default: Seiten } = await import('~/vorschau/Seiten');
+    return <Seiten start={start} />;
+  }
+  return start;
 }

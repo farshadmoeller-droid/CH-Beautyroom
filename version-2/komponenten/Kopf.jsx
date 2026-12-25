@@ -3,8 +3,8 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
-import { usePathname } from 'next/navigation';
 import { business, navigation } from '@/content/site';
+import { useOrt } from '~/lib/ort';
 import { beobachteRuhe } from '~/lib/zustand';
 
 /**
@@ -14,7 +14,7 @@ import { beobachteRuhe } from '~/lib/zustand';
 export default function Kopf() {
   const [grund, setGrund] = useState('hell');
   const [offen, setOffen] = useState(false);
-  const pfad = usePathname();
+  const pfad = useOrt();
 
   useEffect(beobachteRuhe, []);
   useEffect(() => {

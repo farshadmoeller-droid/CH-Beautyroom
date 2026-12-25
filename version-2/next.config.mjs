@@ -20,6 +20,7 @@ const konfiguration = {
   distDir: process.env.VERCEL ? '.next' : fuerArtefakt ? 'node_modules/.next-vorschau' : 'node_modules/.next',
   outputFileTracingRoot: wurzel,
   images: { formats: ['image/avif', 'image/webp'], unoptimized: fuerArtefakt },
+  env: { VORSCHAU: fuerArtefakt ? '1' : '' },
   experimental: { externalDir: true },
   eslint: { ignoreDuringBuilds: true },
   webpack(config) {
