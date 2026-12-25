@@ -61,14 +61,11 @@ export const business = {
   aufsichtsbehoerde:
     'Gesundheitsamt des Landkreises Cloppenburg, Eschstraße 29, 49661 Cloppenburg',
 
-  /** Nur Frauen – steht an mehreren Stellen sichtbar auf der Seite. */
-  nurFuerFrauen: true,
-
   /**
    * Kurzer Hinweis unter der Marke. Steht in der Fußzeile und im Menü
    * auf dem Telefon – deshalb hier und nicht zweimal im Markup.
    */
-  kurzsatz: 'Termine nach Vereinbarung, immer vormittags und ausschließlich für Frauen.',
+  kurzsatz: 'Termine nach Vereinbarung, immer vormittags.',
 
   geo: { lat: 53.0975, lng: 7.7469 },
 
@@ -169,7 +166,7 @@ export const hero = {
   schlusswort: 'perfekt.',
 
   unterzeile:
-    'Homestudio in Ramsloh. Nur für Frauen, immer eine Kundin, immer vormittags.',
+    'Homestudio in Ramsloh. Immer eine Kundin, immer vormittags.',
 
   /**
    * Fokus-Ringe, die über das Porträt wandern.
@@ -293,7 +290,7 @@ export const leistungen: Leistung[] = [
   {
     id: 'fineline-tattoo',
     titel: 'Fineline-Tattoo',
-    kurz: 'Feine Einzelnadel-Arbeiten, nur für Frauen',
+    kurz: 'Feine Einzelnadel-Arbeiten',
     text: 'Zarte Linien, filigrane Motive, viel Bedeutung auf wenig Fläche. Jedes Tattoo beginnt mit einem Gespräch und einem Entwurf, nicht mit der Nadel. Termine vereinbaren wir über das eigene Tattoo-Formular.',
     details: [
       'Florales, Mandalas, Geburtsblumen, Lettering, Ornamente',
@@ -571,7 +568,7 @@ export const seo = {
   titel: 'CH Beautyroom – Wimpernverlängerung & Fineline-Tattoo in Ramsloh',
   titelVorlage: '%s · CH Beautyroom',
   beschreibung:
-    'Homestudio in 26683 Ramsloh: Wimpernverlängerung, Lash Lifting, Brow Lifting und feine Fineline-Tattoos. Nur für Frauen, Termine nach Vereinbarung im Saterland.',
+    'Homestudio in 26683 Ramsloh: Wimpernverlängerung, Lash Lifting, Brow Lifting und feine Fineline-Tattoos. Termine nach Vereinbarung im Saterland.',
   schluesselbegriffe: [
     'Wimpernverlängerung Ramsloh',
     'Lash Lifting Saterland',

@@ -19,8 +19,7 @@ Gestaltung. Alles, was dem im Weg steht, fällt weg.
 
 ### Was dieses Studio besonders macht — und was daraus folgt
 
-- **Nur eine Kundin gleichzeitig, immer vormittags, ausschließlich
-  Frauen.** Das ist kein Nachteil, den man kleinschreibt, sondern das
+- **Nur eine Kundin gleichzeitig, immer vormittags.** Das ist kein Nachteil, den man kleinschreibt, sondern das
   Versprechen. Es steht im Hero, im Menü und in der Fußzeile.
 - **Homestudio, kein Ladenlokal.** Kein Wartebereich, keine
   Laufkundschaft. Die Seite soll ruhig wirken, nicht geschäftig.

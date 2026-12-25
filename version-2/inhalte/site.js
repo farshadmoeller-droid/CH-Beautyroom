@@ -9,14 +9,8 @@ import * as v1 from '../../content/site';
 
 export * from '../../content/site';
 
-export const business = { ...v1.business, kurzsatz: 'Termine nach Vereinbarung, immer vormittags.' };
-
-export const hero = { ...v1.hero, unterzeile: 'Homestudio in Ramsloh. Immer eine Kundin, immer vormittags.' };
-
-export const seo = { ...v1.seo, beschreibung: v1.seo.beschreibung.replace('Nur für Frauen, Termine', 'Termine') };
-
 export const leistungen = [
-  ...v1.leistungen.map((l) => (l.id === 'fineline-tattoo' ? { ...l, kurz: 'Feine Einzelnadel-Arbeiten' } : l)),
+  ...v1.leistungen,
   {
     id: 'ringana-beratung',
     titel: 'Beratung zur RINGANA Pflege',

@@ -12,7 +12,7 @@ npm run build && npm start
 
 **Inhalte ändern:** in `../content/site.ts`. Texte, Leistungen, Fragen,
 Zeiten und Kontaktdaten gelten für beide Fassungen. Was nur in Version 2
-anders ist (kein „nur für Frauen", RINGANA-Beratung als Leistung), steht
+anders ist (die RINGANA-Beratung als Leistung), steht
 in `inhalte/site.js`.
 
 **Bilder ändern:** in `../public`. `npm run dev` und `npm run build` holen
