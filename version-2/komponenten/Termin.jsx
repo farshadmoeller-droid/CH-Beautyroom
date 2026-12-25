@@ -11,7 +11,7 @@ import { anfrageText } from '~/lib/anfrage-text';
 import { kopiere } from '~/lib/kopieren';
 
 const REITER = [
-  { id: 'beauty', label: 'Beauty-Termin', zusatz: 'Wimpern, Lash- und Brow Lifting' },
+  { id: 'beauty', label: 'Beauty-Termin', zusatz: 'Wimpern, Lifting, Pflegeberatung' },
   { id: 'tattoo', label: 'Fineline-Tattoo', zusatz: 'Motividee statt Kalender' },
 ];
 

@@ -1,1 +1,1 @@
-{ "compilerOptions": { "jsx": "preserve", "paths": { "@/*": ["../*"], "~/*": ["./*"] } } }
+{ "compilerOptions": { "jsx": "preserve", "paths": { "@/content/site": ["./inhalte/site"], "@/*": ["../*"], "~/*": ["./*"] } } }

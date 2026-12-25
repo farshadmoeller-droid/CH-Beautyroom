@@ -23,6 +23,17 @@ function rolle(r, h, k = 0.05) {
 }
 
 function baue(form, hell, bunt) {
+  if (form === 'gruppe') {
+    const alle = new Group();
+    [['pumpe', 0.8, -0.52, 0.15, -0.3], ['tropfer', 0.6, 0.62, -0.08, 0], ['tiegel', 0.42, 0.06, -0.475, 0.75]].forEach(([f, k, x, y, z]) => {
+      const teil = baue(f, hell, bunt);
+      teil.scale.multiplyScalar(k);
+      teil.position.set(x, y, z);
+      alle.add(teil);
+    });
+    alle.scale.setScalar(1.12);
+    return alle;
+  }
   const g = new Group();
   const teil = (geo, stoff, y = 0, x = 0, z = 0) => {
     const m = new Mesh(geo, stoff);

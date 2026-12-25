@@ -23,6 +23,9 @@ const konfiguration = {
   experimental: { externalDir: true },
   eslint: { ignoreDuringBuilds: true },
   webpack(config) {
+    // Der genaue Pfad muss vor dem allgemeinen stehen.
+    config.resolve.alias = { '@/content/site$': path.join(hier, 'inhalte/site.js'), ...config.resolve.alias };
+    config.module.rules.push({ test: /booking\/TattooForm\.tsx$/, enforce: 'pre', loader: path.join(hier, 'scripts/satz-streichen.cjs') });
     config.resolve.alias['@'] = wurzel;
     config.resolve.alias['~'] = hier;
     // Sonst holt sich der Code aus Version 1 ein zweites React.

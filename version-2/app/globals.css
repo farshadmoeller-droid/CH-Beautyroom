@@ -191,6 +191,10 @@
   .karte { flex: none; width: min(84vw, 400px); scroll-snap-align: start; perspective: 1100px; }
   .karte-bild { position: relative; height: clamp(360px, 40vw, 580px); border-radius: var(--rund); overflow: hidden; will-change: transform; background: #2c2522; }
   .karte-bild img { object-fit: cover; }
+  .karte-gefaess { display: grid; place-items: center; width: 100%; height: 100%; background: radial-gradient(circle at 50% 42%, color-mix(in oklab, var(--buehne) 78%, #fff), var(--buehne) 70%); }
+  .karte-gefaess canvas { width: 112%; max-width: none; aspect-ratio: 1; }
+  @media (max-width: 759px) { .karte-gefaess canvas { width: 94%; margin-top: -3%; } }
+  .karte-mehr { display: inline-grid; place-items: center; min-height: 48px; margin-left: 1.1rem; font-weight: 500; text-decoration: underline; text-underline-offset: 5px; }
   .karte h3 { margin-top: 1.5rem; font-size: 1.6rem; font-weight: 600; letter-spacing: -0.02em; line-height: 1.1; }
   .karte p { margin-top: 0.6rem; max-width: 46ch; color: rgb(255 248 242 / 0.78); }
   .karte .karte-kurz { color: #fff8f2; font-weight: 500; }

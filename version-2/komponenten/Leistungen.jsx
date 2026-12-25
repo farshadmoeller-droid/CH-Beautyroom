@@ -5,9 +5,12 @@ import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import { leistungen } from '@/content/site';
 import { sendeVorauswahl } from '@/components/booking/vorauswahl';
+import Gefaess from '~/komponenten/Gefaess';
 import Pfeile from '~/komponenten/Pfeile';
 import Zwei from '~/komponenten/Zwei';
 import { imTakt } from '~/lib/takt';
+
+const ANZAHL = { 3: 'Drei', 4: 'Vier', 5: 'Fünf', 6: 'Sechs' };
 
 /**
  * Schwarze Bilderschiene. Gescrollt wird nativ – mit Wischen, Trackpad
@@ -50,14 +53,16 @@ export default function Leistungen() {
   return (
     <section id="leistungen" className="schwarz leistungen" data-grund="dunkel" aria-labelledby="leistungen-titel">
       <div className="huelle kopfzeile">
-        <Zwei id="leistungen-titel" marke="Leistungen" eins="Was ich für dich mache." zwei="Vier Leistungen, immer nur eine Kundin." />
+        <Zwei id="leistungen-titel" marke="Leistungen" eins="Was ich für dich mache." zwei={`${ANZAHL[leistungen.length] ?? leistungen.length} Leistungen, immer nur eine Kundin.`} />
         <Pfeile was="Leistung" zurueck={() => schiebe(-1)} weiter={() => schiebe(1)} amAnfang={rand.anfang} amEnde={rand.ende} />
       </div>
       <div ref={schiene} className="schiene" tabIndex={0} role="group" aria-label="Leistungen, waagerecht scrollbar">
         {leistungen.map((l) => (
           <article key={l.id} id={l.id} className="karte">
             <div className="karte-bild">
-              <Image src={l.bild} alt={l.alt} fill sizes="(min-width: 760px) 620px, 84vw" draggable={false} />
+              {l.gefaess
+                ? <div className="karte-gefaess"><Gefaess form={l.gefaess} /></div>
+                : <Image src={l.bild} alt={l.alt} fill sizes="(min-width: 760px) 620px, 84vw" draggable={false} />}
             </div>
             <h3>{l.titel}</h3>
             <p className="karte-kurz">{l.kurz}</p>
@@ -71,6 +76,7 @@ export default function Leistungen() {
               {l.ueberTattooFormular ? 'Tattoo anfragen' : 'Termin anfragen'}
               <span className="nur-sr">: {l.titel}</span>
             </Link>
+            {l.mehr && <Link href={l.mehr.href} className="karte-mehr">{l.mehr.label}</Link>}
           </article>
         ))}
       </div>
